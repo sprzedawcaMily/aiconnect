@@ -11,6 +11,7 @@
     "start": "node --env-file-if-exists=.env dist/src/server.js",
     "test": "npm run build && node --test dist/tests/catalog.test.js dist/tests/discovery.test.js",
     "test:e2e": "npm run build && playwright test",
+    "demo:record": "npm run build && node scripts/record-demo.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

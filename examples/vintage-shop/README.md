@@ -1,5 +1,18 @@
 # AI Connect demo: a vintage shop with a catalogue MCP server
 
+## Demo recording
+
+[Watch the 37-second demo recording (MP4)](docs/demo.mp4)
+
+[![Vintage shop demo with AI Connect chat](docs/demo-poster.png)](docs/demo.mp4)
+
+The recording shows the locally running demo: the 12-item catalogue, the question
+"Mam coś Nike w rozmiarze M do 200 zł?" and the Polish answer with the concrete catalogue item
+(Nike Kurtka wiatrówka Swoosh 90s, size M, 149 PLN, `vnt-002`). The page and `/api/mcp` server are
+real; the TensorPass gateway is played as in `npm run test:e2e`, so no account or real site key is
+needed for the recording. Re-record it with `npm run demo:record` (uses local Chrome; the script
+writes `test-results/demo-video/demo.webm`).
+
 A small job-application demo for TensorPass: a vintage shop page with twelve sample items and an
 AI Connect chat (`<aiconnect-chat>`). The chat helps a visitor pick an item in Polish and may only
 answer from the shop's catalogue, which it reads through the demo's own MCP server:
@@ -147,4 +160,6 @@ without asking the visitor for confirmation. `search_items` accepts a numeric st
 | `tests/catalog.test.ts` | Catalogue and tool unit tests |
 | `tests/discovery.test.ts` | Discovery document tests |
 | `e2e/chat.e2e.ts` | Playwright end-to-end chat → MCP → answer test with a played gateway |
+| `scripts/record-demo.mjs` | Records the local demo video into `test-results/demo-video/demo.webm` |
+| `docs/demo.mp4`, `docs/demo-poster.png` | Demo recording and its poster shown at the top of this README |
 | `.env.example` | Site key placeholder and port; copy to `.env` |
