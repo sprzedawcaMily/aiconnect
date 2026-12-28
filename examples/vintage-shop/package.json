@@ -1,0 +1,24 @@
+{
+  "name": "aiconnect-example-vintage-shop",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A small vintage shop demo with an AI Connect web-component chat and its own MCP server.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prestart": "npm run build",
+    "start": "node --env-file-if-exists=.env dist/src/server.js",
+    "test": "npm run build && node --test dist/tests/catalog.test.js dist/tests/discovery.test.js",
+    "test:e2e": "npm run build && playwright test",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.2",
+    "typescript": "~6.0.3"
+  }
+}
